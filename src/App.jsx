@@ -598,7 +598,7 @@ export default function GraceDefinitionBesoin() {
 
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, loading, spec]);
 
-  const callClaude = async (msgs, maxTokens = 800) => {
+  const callClaude = async (msgs, maxTokens = 3000) => {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -617,7 +617,7 @@ export default function GraceDefinitionBesoin() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         model: "claude-sonnet-5-5",
-        max_tokens: 4000,
+        max_tokens: 12000,
         system: SYSTEM_PROMPT + "\n\nL'utilisateur demande la génération maintenant. Retourne UNIQUEMENT le bloc ###SPEC### suivi du JSON complet et valide. Aucun texte avant ni après. Ne jamais halluciner — utilise uniquement les informations données pendant l'entretien.",
         messages: msgs
       })
