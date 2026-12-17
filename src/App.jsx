@@ -602,7 +602,7 @@ export default function GraceDefinitionBesoin() {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model: "claude-sonnet-4-20250514", max_tokens: maxTokens, system: SYSTEM_PROMPT, messages: msgs })
+      body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: maxTokens, system: SYSTEM_PROMPT, messages: msgs })
     });
     if (!res.ok) throw new Error(`Erreur API ${res.status}`);
     const data = await res.json();
@@ -616,7 +616,7 @@ export default function GraceDefinitionBesoin() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
+        model: "claude-sonnet-5-5",
         max_tokens: 4000,
         system: SYSTEM_PROMPT + "\n\nL'utilisateur demande la génération maintenant. Retourne UNIQUEMENT le bloc ###SPEC### suivi du JSON complet et valide. Aucun texte avant ni après. Ne jamais halluciner — utilise uniquement les informations données pendant l'entretien.",
         messages: msgs
